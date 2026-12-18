@@ -62,3 +62,9 @@ de Windows bloquean: usa Tailwind 3, webpack (`next dev --webpack`) y el compila
 - Para ver el árbol otra vez durante las pruebas: botón al final de la página, o borrar
   `regalo-navidad-desbloqueado` del localStorage.
 - Las fuentes se instalan con npm (`@fontsource-variable/*`), así que no dependen de Google Fonts al compilar.
+
+## Colores y tema
+
+Los colores de toda la página están en `src/app/globals.css`, al principio (`:root`): papel crema, texto verde oscuro, acento rojo y detalle verde acebo. Cámbialos ahí y se actualiza todo. Las secciones oscuras (pantalla del árbol, fotos de fondo, luces) usan la clase `theme-night`, que define sus propios valores en el mismo archivo.
+
+En el código los colores se llaman `paper` (fondo), `card` (tarjetas), `ink` (texto), `accent` (títulos y botones) y `holly` (verde). Los regalos con `color: "blue"` en `content.ts` se ven como papel blanco con copos de nieve.

@@ -116,7 +116,7 @@ export function Reasons() {
     <Section id="razones" title={reasons.title} subtitle={reasons.subtitle}>
       <div className="mx-auto w-full max-w-[460px]">
         <div
-          className="relative overflow-hidden rounded-3xl border border-black/70 shadow-[0_24px_70px_rgba(0,0,0,0.65),inset_0_0_80px_rgba(0,0,0,0.55)]"
+          className="relative overflow-hidden rounded-3xl border border-black/70 shadow-[0_20px_50px_rgb(var(--c-ink)/0.35),inset_0_0_80px_rgba(0,0,0,0.55)]"
           style={wallStyle}
         >
           {/* mugre y viñeta de la pared */}
@@ -285,13 +285,13 @@ export function Reasons() {
           </svg>
         </div>
 
-        <p className="mt-5 text-center text-sm tracking-widest text-cream/60 uppercase">
+        <p className="mt-5 text-center text-sm tracking-widest text-ink/60 uppercase">
           {opened.size} de {total} luces encendidas
         </p>
 
         {done && (
           <motion.p
-            className="font-script mt-5 text-center text-3xl text-gold"
+            className="font-script mt-5 text-center text-3xl text-accent"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
@@ -314,7 +314,7 @@ export function Reasons() {
             aria-label={`Razón ${active + 1}`}
           >
             <motion.div
-              className="w-full max-w-md rounded-3xl border border-[#ff5d7a]/30 bg-[#0d1a1a] p-6 text-center shadow-[0_0_60px_rgba(255,77,109,0.25)]"
+              className="theme-night w-full max-w-md rounded-3xl border border-[#ff5d7a]/30 bg-[#0d1a1a] p-6 text-center shadow-[0_0_60px_rgba(255,77,109,0.25)]"
               initial={{ y: 60, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
@@ -332,11 +332,11 @@ export function Reasons() {
               <p className="mt-3 text-xs tracking-widest text-[#ff9aae] uppercase">
                 Razón {active + 1} de {total}
               </p>
-              <p className="font-script mt-3 text-3xl leading-snug text-cream">{current}</p>
+              <p className="font-script mt-3 text-3xl leading-snug text-ink">{current}</p>
               <button
                 type="button"
                 onClick={close}
-                className="mt-6 w-full cursor-pointer rounded-full bg-gold px-5 py-3.5 font-semibold text-night transition hover:brightness-110"
+                className="mt-6 w-full cursor-pointer rounded-full bg-accent px-5 py-3.5 font-semibold text-paper transition hover:brightness-110"
               >
                 Cerrar
               </button>

@@ -2,13 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Tema ----------
+   Tema claro ("Nieve y acebo"): papel crema, texto verde oscuro, acento rojo, detalle verde.
+   Los colores son tripletas RGB para que Tailwind pueda aplicar opacidad (bg-accent/25).
+   Para cambiar la paleta de toda la página, edita solo estos valores. */
 :root {
-  --night: #08111f;
-  --cream: #fff4df;
-  --gold: #f6c453;
-  --berry: #d6404a;
+  --c-paper: 251 245 232;
+  --c-paper-top: 255 253 248;
+  --c-card: 255 251 243;
+  --c-card-tint: 226 238 228;
+  --c-ink: 28 56 42;
+  --c-accent: 168 28 42;
+  --c-holly: 30 104 70;
+  --c-ice: 214 232 246;
+  --c-snow: 170 200 228;
+  --surface: rgb(255 255 255 / 0.75);
+  --glow: none;
+  --sky1: #1d7050;
+  --sky2: #0b3a29;
+  --sky3: #03160e;
   --font-body: "Nunito Variable", system-ui, sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
+}
+
+/* Tema nocturno: la pantalla del árbol y las secciones oscuras (luces, fotos de fondo).
+   Basta con poner la clase "theme-night" en un contenedor. */
+.theme-night {
+  --c-paper: 6 34 24;
+  --c-card: 11 56 40;
+  --c-card-tint: 30 116 80;
+  --c-ink: 255 246 230;
+  --c-accent: 244 200 96;
+  --c-holly: 204 52 60;
+  --c-snow: 255 255 255;
+  --surface: rgb(255 255 255 / 0.06);
+  --glow: 0 0 24px rgb(244 200 96 / 0.35);
+  color: rgb(var(--c-ink));
 }
 
 html {
@@ -16,12 +45,12 @@ html {
 }
 
 html {
-  background: var(--night);
+  background: rgb(var(--c-paper));
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  color: var(--cream);
+  color: rgb(var(--c-ink));
   font-family: var(--font-body);
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
@@ -34,7 +63,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse at top, #10304a 0%, var(--night) 55%);
+  background: radial-gradient(ellipse at top, rgb(var(--c-paper-top)) 0%, rgb(var(--c-paper)) 60%);
 }
 
 /* Evita el zoom por doble toque y el retardo al tocar rápido */
@@ -63,7 +92,7 @@ h3 {
   position: absolute;
   top: 0;
   border-radius: 9999px;
-  background: white;
+  background: rgb(var(--c-snow));
   animation-name: snow-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -158,9 +187,9 @@ h3 {
   height: 36px;
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
-  background: var(--berry);
-  border: 2px solid var(--cream);
-  box-shadow: 0 0 14px rgba(214, 64, 74, 0.8);
+  background: rgb(var(--c-accent));
+  border: 2px solid #fff;
+  box-shadow: 0 4px 12px rgba(168, 28, 42, 0.45);
 }
 
 .map-pin > span {
@@ -170,20 +199,20 @@ h3 {
 }
 
 .leaflet-container {
-  background: #0b1626 !important;
+  background: rgb(var(--c-card-tint)) !important;
   font-family: var(--font-body);
 }
 
 .leaflet-control-attribution {
-  background: rgba(8, 17, 31, 0.7) !important;
-  color: #9db4cf !important;
+  background: rgba(255, 253, 248, 0.8) !important;
+  color: #4b6b5a !important;
 }
 
 .leaflet-control-attribution a {
-  color: #cfe8ff !important;
+  color: rgb(var(--c-holly)) !important;
 }
 
 /* ---------- Utilidades ---------- */
 .text-glow {
-  text-shadow: 0 0 24px rgba(246, 196, 83, 0.35);
+  text-shadow: var(--glow);
 }

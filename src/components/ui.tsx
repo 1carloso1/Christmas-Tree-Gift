@@ -50,13 +50,13 @@ export function Section({
     <section id={id} className="relative z-10 px-4 py-16 sm:px-5 sm:py-28">
       <div className={`mx-auto ${wide ? "max-w-6xl" : "max-w-4xl"}`}>
         <Reveal className="mb-10 text-center sm:mb-12">
-          <h2 className="font-display text-[clamp(1.875rem,9vw,2.5rem)] text-gold text-glow sm:text-5xl">
+          <h2 className="font-display text-[clamp(1.875rem,9vw,2.5rem)] text-accent text-glow sm:text-5xl">
             {title}
           </h2>
           {subtitle && (
-            <p className="mx-auto mt-4 max-w-xl text-lg text-cream/75">{subtitle}</p>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-ink/75">{subtitle}</p>
           )}
-          <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
+          <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-accent to-transparent" />
         </Reveal>
         {children}
       </div>

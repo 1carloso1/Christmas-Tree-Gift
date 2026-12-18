@@ -54,10 +54,10 @@ export function Christmases() {
             aria-selected={i === idx}
             tabIndex={i === idx ? 0 : -1}
             onClick={() => setIdx(i)}
-            className={`relative shrink-0 cursor-pointer rounded-full border px-5 py-2.5 font-display text-lg tracking-wide transition outline-none focus-visible:ring-2 focus-visible:ring-gold/70 ${
+            className={`relative shrink-0 cursor-pointer rounded-full border px-5 py-2.5 font-display text-lg tracking-wide transition outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
               i === idx
-                ? "border-gold bg-gold text-night shadow-[0_0_24px_rgba(246,196,83,0.45)]"
-                : "border-gold/30 bg-night/50 text-cream/80 hover:border-gold/70 hover:text-gold"
+                ? "border-accent bg-accent text-paper shadow-[0_6px_20px_rgb(var(--c-accent)/0.4)]"
+                : "border-accent/30 bg-paper/50 text-ink/80 hover:border-accent/70 hover:text-accent"
             }`}
           >
             {y.year}
@@ -76,11 +76,11 @@ export function Christmases() {
           transition={{ duration: 0.28 }}
           className="mt-8 text-center"
         >
-          <h3 className="font-display text-6xl text-cream text-glow sm:text-7xl">{year.year}</h3>
-          <p className="font-script mx-auto mt-2 max-w-xl px-2 text-2xl text-gold sm:text-3xl">{year.caption}</p>
+          <h3 className="font-display text-6xl text-ink text-glow sm:text-7xl">{year.year}</h3>
+          <p className="font-script mx-auto mt-2 max-w-xl px-2 text-2xl text-accent sm:text-3xl">{year.caption}</p>
 
           {year.photos.length === 0 ? (
-            <div className="mx-auto mt-8 grid h-64 max-w-sm place-items-center rounded-3xl border border-dashed border-gold/30 px-6 text-cream/60">
+            <div className="mx-auto mt-8 grid h-64 max-w-sm place-items-center rounded-3xl border border-dashed border-accent/30 px-6 text-ink/60">
               {christmases.emptyYear}
             </div>
           ) : (
@@ -99,7 +99,7 @@ export function Christmases() {
                     type="button"
                     aria-label="Foto anterior"
                     onClick={() => slide(-1)}
-                    className="absolute top-1/2 left-1 hidden h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-gold/40 bg-night/80 text-gold backdrop-blur transition hover:bg-gold hover:text-night sm:grid"
+                    className="absolute top-1/2 left-1 hidden h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-accent/40 bg-paper/80 text-accent backdrop-blur transition hover:bg-accent hover:text-paper sm:grid"
                   >
                     ‹
                   </button>
@@ -107,11 +107,11 @@ export function Christmases() {
                     type="button"
                     aria-label="Foto siguiente"
                     onClick={() => slide(1)}
-                    className="absolute top-1/2 right-1 hidden h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-gold/40 bg-night/80 text-gold backdrop-blur transition hover:bg-gold hover:text-night sm:grid"
+                    className="absolute top-1/2 right-1 hidden h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-accent/40 bg-paper/80 text-accent backdrop-blur transition hover:bg-accent hover:text-paper sm:grid"
                   >
                     ›
                   </button>
-                  <p className="text-sm tracking-widest text-cream/50 uppercase">
+                  <p className="text-sm tracking-widest text-ink/50 uppercase">
                     {year.photos.length} fotos · {christmases.hint}
                   </p>
                 </>
@@ -150,9 +150,9 @@ function PhotoCard({
       initial={{ rotate: tilt }}
       whileHover={{ rotate: 0, y: -6 }}
       whileTap={{ scale: 0.97 }}
-      className="relative w-[72vw] max-w-[300px] shrink-0 snap-center cursor-pointer rounded-sm bg-[#fff4df] p-2.5 pb-11 shadow-[0_18px_40px_rgba(0,0,0,0.5)] outline-none focus-visible:ring-2 focus-visible:ring-gold/80 sm:w-[300px]"
+      className="relative w-[72vw] max-w-[300px] shrink-0 snap-center cursor-pointer rounded-sm bg-[#fff4df] p-2.5 pb-11 shadow-[0_14px_32px_rgb(var(--c-ink)/0.28)] outline-none focus-visible:ring-2 focus-visible:ring-accent/80 sm:w-[300px]"
     >
-      <div className="aspect-[4/5] overflow-hidden bg-night/20">
+      <div className="aspect-[4/5] overflow-hidden bg-paper/20">
         <Photo src={photo.src} alt={photo.alt ?? `Navidad ${year}`} />
       </div>
       <span className="font-script absolute inset-x-3 bottom-2 truncate text-center text-2xl text-[#3b2a1a]">
@@ -161,7 +161,7 @@ function PhotoCard({
       {/* cinta */}
       <span
         aria-hidden
-        className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 -rotate-3 bg-gold/60 shadow-sm"
+        className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 -rotate-3 bg-accent/60 shadow-sm"
         style={{ clipPath: "polygon(4% 0, 100% 6%, 96% 100%, 0 94%)" }}
       />
     </motion.button>
@@ -207,7 +207,7 @@ function Viewer({
       role="dialog"
       aria-modal="true"
       aria-label={`Fotos de la Navidad ${year}`}
-      className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-black/90 p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-sm"
+      className="theme-night fixed inset-0 z-[70] flex flex-col items-center justify-center bg-black/90 p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-sm"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -217,7 +217,7 @@ function Viewer({
         type="button"
         aria-label="Cerrar"
         onClick={onClose}
-        className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-white/10 text-2xl text-cream transition hover:bg-white/20"
+        className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-white/10 text-2xl text-ink transition hover:bg-white/20"
       >
         ×
       </button>
@@ -247,8 +247,8 @@ function Viewer({
           style={{ width: "auto", height: "auto" }}
           className="max-h-[76dvh] max-w-[92vw] rounded-md object-contain shadow-2xl select-none"
         />
-        <p className="font-script mt-4 text-center text-3xl text-gold">{ph.caption ?? `Navidad ${year}`}</p>
-        <p className="mt-1 text-sm tracking-widest text-cream/60">
+        <p className="font-script mt-4 text-center text-3xl text-accent">{ph.caption ?? `Navidad ${year}`}</p>
+        <p className="mt-1 text-sm tracking-widest text-ink/60">
           {i + 1} / {n}
         </p>
       </motion.div>
@@ -263,7 +263,7 @@ function Viewer({
               e.stopPropagation();
               go(-1);
             }}
-            className="absolute top-1/2 left-2 grid h-12 w-12 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/10 text-3xl text-cream transition hover:bg-white/20 disabled:opacity-25"
+            className="absolute top-1/2 left-2 grid h-12 w-12 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/10 text-3xl text-ink transition hover:bg-white/20 disabled:opacity-25"
           >
             ‹
           </button>
@@ -275,7 +275,7 @@ function Viewer({
               e.stopPropagation();
               go(1);
             }}
-            className="absolute top-1/2 right-2 grid h-12 w-12 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/10 text-3xl text-cream transition hover:bg-white/20 disabled:opacity-25"
+            className="absolute top-1/2 right-2 grid h-12 w-12 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/10 text-3xl text-ink transition hover:bg-white/20 disabled:opacity-25"
           >
             ›
           </button>

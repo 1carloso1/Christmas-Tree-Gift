@@ -20,7 +20,7 @@ export function Music() {
   return (
     <Section id="cancion" title={music.title} subtitle={music.subtitle}>
       <Reveal className="mx-auto max-w-xl">
-        <div className="rounded-3xl border border-gold/25 bg-white/5 p-4 backdrop-blur-sm sm:p-6">
+        <div className="rounded-3xl border border-accent/25 bg-surface p-4 backdrop-blur-sm sm:p-6">
           {embed ? (
             <iframe
               title="Canción dedicada"
@@ -32,7 +32,7 @@ export function Music() {
               className="rounded-xl border-0"
             />
           ) : (
-            <div className="grid h-[152px] place-items-center rounded-xl border border-dashed border-gold/40 px-4 text-center text-cream/70">
+            <div className="grid h-[152px] place-items-center rounded-xl border border-dashed border-accent/40 px-4 text-center text-ink/70">
               Aquí aparecerá el reproductor de Spotify cuando pongas el enlace de la canción en content.ts
             </div>
           )}
@@ -46,7 +46,7 @@ export function Music() {
             {ui.musicButton}
           </a>
 
-          <div className="mt-6 space-y-3 text-lg leading-relaxed text-cream/85">
+          <div className="mt-6 space-y-3 text-lg leading-relaxed text-ink/85">
             {music.why.map((p) => (
               <p key={p}>{p}</p>
             ))}

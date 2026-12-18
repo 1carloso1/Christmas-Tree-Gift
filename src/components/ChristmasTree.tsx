@@ -90,13 +90,13 @@ export function ChristmasTree({ onUnlock }: { onUnlock: () => void }) {
   return (
     <motion.div
       key="tree"
-      className="relative z-10 flex min-h-dvh flex-col items-center justify-center overflow-hidden px-5 py-8 short:py-3"
+      className="theme-night relative z-10 flex min-h-dvh flex-col items-center justify-center overflow-hidden px-5 py-8 short:py-3"
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8 }}
     >
       {/* Cielo nocturno */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,#16355c_0%,#0a1830_45%,#050b16_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,var(--sky1)_0%,var(--sky2)_45%,var(--sky3)_100%)]" />
         {stars.map((s, i) => (
           <span
             key={i}
@@ -137,7 +137,7 @@ export function ChristmasTree({ onUnlock }: { onUnlock: () => void }) {
       </div>
 
       <motion.p
-        className="font-script mb-1 bg-gradient-to-b from-[#fff3c4] to-gold bg-clip-text text-4xl text-transparent short:text-2xl sm:text-5xl"
+        className="font-script mb-1 bg-gradient-to-b from-[#fff3c4] to-accent bg-clip-text text-4xl text-transparent short:text-2xl sm:text-5xl"
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
@@ -156,7 +156,7 @@ export function ChristmasTree({ onUnlock }: { onUnlock: () => void }) {
           }
         }}
         aria-label="Árbol de Navidad. Tócalo para encender las luces. Arrástralo para girarlo."
-        className={`tree-btn relative cursor-pointer rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-gold/70 ${
+        className={`tree-btn relative cursor-pointer rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
           noWebgl
             ? "w-[min(88vw,calc(60dvh*0.74),440px)] lg:w-[min(calc(66dvh*0.74),520px)]"
             : "aspect-[3/4] w-[min(92vw,calc(62dvh*0.75),460px)] lg:w-[min(calc(68dvh*0.75),540px)]"
@@ -191,7 +191,7 @@ export function ChristmasTree({ onUnlock }: { onUnlock: () => void }) {
           {lit === 0 && (
             <motion.span
               aria-hidden
-              className="pointer-events-none absolute top-[46%] left-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-gold/80"
+              className="pointer-events-none absolute top-[46%] left-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent/80"
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: [0, 0.9, 0], scale: [0.6, 1.5, 1.9] }}
               exit={{ opacity: 0, transition: { duration: 0.25, repeat: 0 } }}
@@ -205,7 +205,7 @@ export function ChristmasTree({ onUnlock }: { onUnlock: () => void }) {
         <AnimatePresence mode="wait">
           <motion.p
             key={hint}
-            className="text-lg tracking-[0.18em] text-cream/80 uppercase"
+            className="text-lg tracking-[0.18em] text-ink/80 uppercase"
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}

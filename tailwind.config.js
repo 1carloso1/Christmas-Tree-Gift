@@ -6,14 +6,17 @@ module.exports = {
       screens: {
         short: { raw: "(max-height: 520px)" },
       },
+      // Los colores salen de variables CSS (ver globals.css): así el tema claro de la página
+      // y el tema nocturno de la pantalla del árbol comparten los mismos nombres.
       colors: {
-        night: "#08111f",
-        pine: "#0d2a22",
-        "pine-light": "#17503f",
-        gold: "#f6c453",
-        berry: "#d6404a",
-        cream: "#fff4df",
-        ice: "#cfe8ff",
+        paper: "rgb(var(--c-paper) / <alpha-value>)", // fondo de la página
+        card: "rgb(var(--c-card) / <alpha-value>)", // tarjetas y fichas
+        "card-tint": "rgb(var(--c-card-tint) / <alpha-value>)",
+        ink: "rgb(var(--c-ink) / <alpha-value>)", // texto
+        accent: "rgb(var(--c-accent) / <alpha-value>)", // acento principal (títulos, botones)
+        holly: "rgb(var(--c-holly) / <alpha-value>)", // acento secundario (verde acebo)
+        ice: "rgb(var(--c-ice) / <alpha-value>)",
+        surface: "var(--surface)", // paneles translúcidos
       },
       fontFamily: {
         display: ['"Playfair Display Variable"', "Georgia", "serif"],

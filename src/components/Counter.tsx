@@ -82,19 +82,19 @@ export function Counter() {
         {units.map(([label, value]) => (
           <div
             key={label}
-            className="rounded-2xl border border-gold/25 bg-white/5 px-2 py-5 text-center backdrop-blur-sm"
+            className="rounded-2xl border border-accent/25 bg-surface px-2 py-5 text-center backdrop-blur-sm"
           >
-            <div className="font-display text-4xl text-gold tabular-nums sm:text-5xl">
+            <div className="font-display text-4xl text-accent tabular-nums sm:text-5xl">
               {value}
             </div>
-            <div className="mt-1 text-xs uppercase tracking-widest text-cream/65">
+            <div className="mt-1 text-xs uppercase tracking-widest text-ink/65">
               {label}
             </div>
           </div>
         ))}
       </div>
       {time && (
-        <p className="mt-8 text-center text-cream/70">
+        <p className="mt-8 text-center text-ink/70">
           {fill(ui.counterTotal, { dias: time.totalDays.toLocaleString("es-MX") })}
         </p>
       )}

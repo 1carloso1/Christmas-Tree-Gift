@@ -18,7 +18,7 @@ export function Letter() {
               type="button"
               onClick={() => setOpen(true)}
               aria-label="Abrir la carta"
-              className="group relative h-44 w-72 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-gold/70 sm:h-52 sm:w-80"
+              className="group relative h-44 w-72 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:h-52 sm:w-80"
               exit={{ opacity: 0, y: 20, scale: 0.9 }}
               whileHover={{ y: -6 }}
               whileTap={{ scale: 0.97 }}
@@ -31,10 +31,10 @@ export function Letter() {
                 style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
               />
               {/* sello */}
-              <div className="absolute top-1/2 left-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-berry text-xl shadow-lg">
+              <div className="absolute top-1/2 left-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-holly text-xl shadow-lg">
                 ❤
               </div>
-              <span className="absolute inset-x-0 -bottom-9 text-center text-cream/75 group-hover:text-gold">
+              <span className="absolute inset-x-0 -bottom-9 text-center text-ink/75 group-hover:text-accent">
                 {letter.openLabel}
               </span>
             </motion.button>

@@ -127,24 +127,24 @@ export function AudioMessage() {
   return (
     <Section id="audio" title={audioMessage.title} subtitle={audioMessage.subtitle}>
       <Reveal>
-        <div className="relative mx-auto max-w-xl overflow-hidden rounded-3xl border border-gold/25 bg-night/60 p-5 shadow-[0_0_50px_rgba(246,196,83,0.1)] backdrop-blur sm:p-7">
+        <div className="relative mx-auto max-w-xl overflow-hidden rounded-3xl border border-accent/25 bg-paper/60 p-5 shadow-[0_10px_40px_rgb(var(--c-accent)/0.12)] backdrop-blur sm:p-7">
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-24 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full bg-gold/10 blur-3xl"
+            className="pointer-events-none absolute -top-24 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
           />
 
           <div className="relative mb-5 flex items-center gap-3">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-berry/90 text-base shadow-lg" aria-hidden>
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-holly/90 text-base shadow-lg" aria-hidden>
               ❤
             </span>
             <div className="text-left leading-tight">
-              <p className="text-sm tracking-widest text-gold/90 uppercase">{audioMessage.label}</p>
-              <p className="font-script text-2xl text-cream">{audioMessage.from}</p>
+              <p className="text-sm tracking-widest text-accent/90 uppercase">{audioMessage.label}</p>
+              <p className="font-script text-2xl text-ink">{audioMessage.from}</p>
             </div>
           </div>
 
           {missing ? (
-            <p className="relative rounded-2xl border border-dashed border-gold/30 px-4 py-6 text-center text-cream/70">
+            <p className="relative rounded-2xl border border-dashed border-accent/30 px-4 py-6 text-center text-ink/70">
               {audioMessage.missing}
             </p>
           ) : (
@@ -154,10 +154,10 @@ export function AudioMessage() {
                 onClick={toggle}
                 whileTap={{ scale: 0.92 }}
                 aria-label={playing ? "Pausar mensaje" : "Reproducir mensaje"}
-                className="relative grid h-16 w-16 shrink-0 cursor-pointer place-items-center rounded-full bg-gold text-night shadow-[0_0_30px_rgba(246,196,83,0.5)] outline-none focus-visible:ring-2 focus-visible:ring-cream"
+                className="relative grid h-16 w-16 shrink-0 cursor-pointer place-items-center rounded-full bg-accent text-paper shadow-[0_6px_24px_rgb(var(--c-accent)/0.45)] outline-none focus-visible:ring-2 focus-visible:ring-ink"
               >
                 {!playing && !finished && current === 0 && (
-                  <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-gold/40 [animation-duration:2.4s]" />
+                  <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-accent/40 [animation-duration:2.4s]" />
                 )}
                 {playing ? (
                   <svg viewBox="0 0 24 24" className="relative h-7 w-7" fill="currentColor" aria-hidden>
@@ -190,20 +190,20 @@ export function AudioMessage() {
                   onPointerMove={(e) => draggingRef.current && seekTo(e.clientX)}
                   onPointerUp={() => (draggingRef.current = false)}
                   onPointerCancel={() => (draggingRef.current = false)}
-                  className="flex h-14 cursor-pointer touch-none items-center gap-[3px] rounded-md outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                  className="flex h-14 cursor-pointer touch-none items-center gap-[3px] rounded-md outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                 >
                   {peaks.map((p, i) => {
                     const played = (i + 0.5) / BARS <= progress;
                     return (
                       <span
                         key={i}
-                        className={`flex-1 rounded-full transition-colors duration-150 ${played ? "bg-gold" : "bg-cream/25"}`}
+                        className={`flex-1 rounded-full transition-colors duration-150 ${played ? "bg-accent" : "bg-ink/25"}`}
                         style={{ height: `${Math.round(p * 100)}%`, minHeight: 4 }}
                       />
                     );
                   })}
                 </div>
-                <div className="mt-1.5 flex justify-between text-sm tabular-nums text-cream/60">
+                <div className="mt-1.5 flex justify-between text-sm tabular-nums text-ink/60">
                   <span>{fmt(current)}</span>
                   <span>{fmt(duration)}</span>
                 </div>
@@ -230,7 +230,7 @@ export function AudioMessage() {
 
           {finished && (
             <motion.p
-              className="font-script relative mt-5 text-center text-3xl text-gold"
+              className="font-script relative mt-5 text-center text-3xl text-accent"
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -241,10 +241,10 @@ export function AudioMessage() {
 
           {hasTranscript && (
             <details className="group relative mt-5 text-left">
-              <summary className="cursor-pointer list-none text-center text-sm tracking-widest text-cream/60 uppercase transition hover:text-gold [&::-webkit-details-marker]:hidden">
+              <summary className="cursor-pointer list-none text-center text-sm tracking-widest text-ink/60 uppercase transition hover:text-accent [&::-webkit-details-marker]:hidden">
                 {audioMessage.transcriptLabel} <span className="inline-block transition group-open:rotate-180">⌄</span>
               </summary>
-              <p className="mt-4 rounded-2xl bg-white/5 p-4 text-lg leading-relaxed whitespace-pre-line text-cream/85">
+              <p className="mt-4 rounded-2xl bg-surface p-4 text-lg leading-relaxed whitespace-pre-line text-ink/85">
                 {audioMessage.transcript}
               </p>
             </details>

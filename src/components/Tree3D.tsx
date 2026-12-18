@@ -137,7 +137,7 @@ export function Tree3D({ lit, flashing, onTap, onFail }: Props) {
     camera.lookAt(0, 2.75, 0);
 
     // ---- Luces
-    scene.add(new THREE.HemisphereLight(0x6f8fd0, 0x0a1220, 0.55));
+    scene.add(new THREE.HemisphereLight(0x8fc4a6, 0x0a2018, 0.55));
     const key = new THREE.DirectionalLight(0xffe2b0, 1.1);
     key.position.set(-5, 7, 6);
     scene.add(key);
@@ -162,7 +162,7 @@ export function Tree3D({ lit, flashing, onTap, onFail }: Props) {
     scene.add(tree);
 
     // ---- Podio
-    const podiumMat = track(new THREE.MeshStandardMaterial({ color: 0x0c1a2e, roughness: 0.45, metalness: 0.6 }));
+    const podiumMat = track(new THREE.MeshStandardMaterial({ color: 0x3b0d18, roughness: 0.45, metalness: 0.6 }));
     const podium = new THREE.Mesh(track(new THREE.CylinderGeometry(2.75, 2.9, 0.16, 96)), podiumMat);
     podium.position.y = -0.08;
     tree.add(podium);

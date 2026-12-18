@@ -10,7 +10,7 @@ import { places, ui } from "@/content/content";
 const MapView = dynamic(() => import("./MapView"), {
   ssr: false,
   loading: () => (
-    <div className="grid h-[62dvh] min-h-[380px] place-items-center text-cream/60">
+    <div className="grid h-[62dvh] min-h-[380px] place-items-center text-ink/60">
       {ui.mapLoading}
     </div>
   ),
@@ -31,10 +31,10 @@ export function MapSection() {
   return (
     <Section id="mapa" title={places.title} subtitle={places.subtitle} wide>
       <Reveal>
-        <div className="relative z-0 overflow-hidden rounded-3xl border border-gold/30 shadow-[0_0_40px_rgba(246,196,83,0.12)]">
+        <div className="relative z-0 overflow-hidden rounded-3xl border border-accent/30 shadow-[0_10px_40px_rgb(var(--c-accent)/0.15)]">
           <MapView places={places.items} onSelect={setActive} />
         </div>
-        <p className="mt-3 text-center text-sm text-cream/60 [@media(pointer:fine)]:hidden">
+        <p className="mt-3 text-center text-sm text-ink/60 [@media(pointer:fine)]:hidden">
           {ui.mapHint}
         </p>
       </Reveal>
@@ -52,7 +52,7 @@ export function MapSection() {
             aria-label={current.name}
           >
             <motion.div
-              className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-3xl border border-gold/30 bg-pine p-4 shadow-2xl"
+              className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-3xl border border-accent/30 bg-card p-4 shadow-2xl"
               initial={{ y: 60, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
@@ -62,15 +62,15 @@ export function MapSection() {
               <div className="aspect-[4/3] overflow-hidden rounded-2xl">
                 <Photo src={current.photo} alt={current.name} />
               </div>
-              <p className="mt-4 text-xs uppercase tracking-widest text-gold/80">
+              <p className="mt-4 text-xs uppercase tracking-widest text-accent/80">
                 {current.date}
               </p>
-              <h3 className="font-display mt-1 text-2xl text-cream">{current.name}</h3>
-              <p className="mt-2 text-cream/80">{current.text}</p>
+              <h3 className="font-display mt-1 text-2xl text-ink">{current.name}</h3>
+              <p className="mt-2 text-ink/80">{current.text}</p>
               <button
                 type="button"
                 onClick={() => setActive(null)}
-                className="mt-5 w-full cursor-pointer rounded-full bg-gold px-5 py-3.5 font-semibold text-night transition hover:brightness-110"
+                className="mt-5 w-full cursor-pointer rounded-full bg-accent px-5 py-3.5 font-semibold text-paper transition hover:brightness-110"
               >
                 Cerrar
               </button>
