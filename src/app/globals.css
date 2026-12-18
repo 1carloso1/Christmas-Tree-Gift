@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --night: #08111f;
+  --cream: #fff4df;
+  --gold: #f6c453;
+  --berry: #d6404a;
+  --font-body: "Nunito Variable", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html {
+  background: var(--night);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--cream);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* Fondo fijo: en iOS "background-attachment: fixed" falla, por eso va en un pseudo-elemento */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at top, #10304a 0%, var(--night) 55%);
+}
+
+/* Evita el zoom por doble toque y el retardo al tocar rápido */
+button,
+a {
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* ---------- Nieve ---------- */
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), 110vh, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: white;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Árbol ---------- */
+.tree-btn {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@keyframes sky-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.sky-star {
+  animation: sky-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes bulb-glow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.72;
+  }
+}
+
+.bulb-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bulb-glow 2.6s ease-in-out infinite;
+}
+
+@keyframes star-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.star-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-spin 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-star,
+  .bulb-glow,
+  .star-rays {
+    animation: none;
+  }
+}
+@keyframes star-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(246, 196, 83, 0.7));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(246, 196, 83, 1));
+  }
+}
+
+.tree-star {
+  animation: star-pulse 2.4s ease-in-out infinite;
+}
+
+/* ---------- Mapa ---------- */
+.map-pin {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--berry);
+  border: 2px solid var(--cream);
+  box-shadow: 0 0 14px rgba(214, 64, 74, 0.8);
+}
+
+.map-pin > span {
+  transform: rotate(45deg);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.leaflet-container {
+  background: #0b1626 !important;
+  font-family: var(--font-body);
+}
+
+.leaflet-control-attribution {
+  background: rgba(8, 17, 31, 0.7) !important;
+  color: #9db4cf !important;
+}
+
+.leaflet-control-attribution a {
+  color: #cfe8ff !important;
+}
+
+/* ---------- Utilidades ---------- */
+.text-glow {
+  text-shadow: 0 0 24px rgba(246, 196, 83, 0.35);
+}
