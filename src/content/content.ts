@@ -182,52 +182,70 @@ export const christmases = {
       year: 2020,
       caption: "Escribe aquí un recuerdo de la Navidad 2020.",
       photos: [
-        { src: "/photos/foto-1.svg", alt: "Navidad 2020", caption: "Nuestra primera Navidad" },
-        { src: "/photos/foto-2.svg", alt: "Navidad 2020" },
+        { src: "/photos/navidad/27_12_20.jpg", alt: "Navidad 2020", caption: "Nuestra primera Navidad" },
+        { src: "/photos/navidad/27_12_20_1.jpg", alt: "Navidad 2020" },
       ],
     },
     {
       year: 2021,
       caption: "Escribe aquí un recuerdo de la Navidad 2021.",
       photos: [
-        { src: "/photos/foto-3.svg", alt: "Navidad 2021" },
-        { src: "/photos/foto-4.svg", alt: "Navidad 2021" },
+        { src: "/photos/navidad/24_12_21.jpg", alt: "Navidad 2021" },
+        { src: "/photos/navidad/24_12_21_1.jpg", alt: "Navidad 2021" },
       ],
     },
     {
       year: 2022,
       caption: "Escribe aquí un recuerdo de la Navidad 2022.",
-      photos: [{ src: "/photos/foto-5.svg", alt: "Navidad 2022" }],
+      photos: [
+        { src: "/photos/navidad/7_12_22.jpg", alt: "Navidad 2022" },
+        { src: "/photos/navidad/7_12_22_2.jpg", alt: "Navidad 2022" },
+        { src: "/photos/navidad/7_12_22_1.jpg", alt: "Navidad 2022" },
+        
+      ],
     },
     {
       year: 2023,
       caption: "Escribe aquí un recuerdo de la Navidad 2023.",
       photos: [
-        { src: "/photos/foto-6.svg", alt: "Navidad 2023" },
-        { src: "/photos/foto-7.svg", alt: "Navidad 2023" },
-        { src: "/photos/foto-8.svg", alt: "Navidad 2023" },
+        { src: "/photos/navidad/20231206_200933.jpg", alt: "Navidad 2023" },
+        { src: "/photos/navidad/20231220_224007.jpg", alt: "Navidad 2023" },
       ],
     },
     {
       year: 2024,
       caption: "Escribe aquí un recuerdo de la Navidad 2024.",
       photos: [
-        { src: "/photos/foto-2.svg", alt: "Navidad 2024" },
-        { src: "/photos/foto-4.svg", alt: "Navidad 2024" },
+        { src: "/photos/navidad/1_12_24.jpg", alt: "Navidad 2024" },
+        { src: "/photos/navidad/18_12_24_1.jpg", alt: "Navidad 2024" },
+        { src: "/photos/navidad/1_12_24_1.jpg", alt: "Navidad 2024" },
+        { src: "/photos/navidad/18_12_24.jpg", alt: "Navidad 2024" },
+        
       ],
     },
     {
       year: 2025,
       caption: "Escribe aquí un recuerdo de la Navidad 2025.",
-      photos: [{ src: "/photos/foto-6.svg", alt: "Navidad 2025" }],
+      photos: [
+        { src: "/photos/navidad/14_12_25.jpeg", alt: "Navidad 2025" },
+        { src: "/photos/navidad/IMG_8039.jpg", alt: "Navidad 2025" },
+        { src: "/photos/navidad/IMG_8050.jpg", alt: "Navidad 2025" },
+        { src: "/photos/navidad/IMG_8186.jpg", alt: "Navidad 2025" },
+        { src: "/photos/navidad/IMG_8280.jpg", alt: "Navidad 2025" },
+
+      ],
     },
     {
       year: 2026,
       caption: "Escribe aquí un recuerdo de la Navidad 2026.",
       photos: [
-        { src: "/photos/foto-1.svg", alt: "Navidad 2026" },
-        { src: "/photos/foto-3.svg", alt: "Navidad 2026" },
-        { src: "/photos/foto-5.svg", alt: "Navidad 2026" },
+        { src: "/photos/navidad/14_12_26.jpeg", alt: "Navidad 2026" },
+        { src: "/photos/navidad/14_12_26_4.jpeg", alt: "Navidad 2026" },
+        { src: "/photos/navidad/14_12_26_2.jpeg", alt: "Navidad 2026" },
+        { src: "/photos/navidad/14_12_26_1.jpeg", alt: "Navidad 2026" },
+        { src: "/photos/navidad/14_12_26_3.jpeg", alt: "Navidad 2026" },
+        { src: "/photos/navidad/14_12_26_5.jpeg", alt: "Navidad 2026" },
+        { src: "/photos/navidad/14_12_26_6.jpeg", alt: "Navidad 2026" },
       ],
     },
   ] as ChristmasYear[],
