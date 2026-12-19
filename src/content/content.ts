@@ -254,7 +254,7 @@ export const christmases = {
 /** Fotos de fondo con frase que se mueven al hacer scroll (efecto parallax) */
 export const parallaxBands = [
   { photo: "/photos/foto-4.svg", phrase: "Contigo, hasta lo simple se siente especial." },
-  { photo: "/photos/foto-6.svg", phrase: "Lo mejor de mis años eres tú." },
+  { photo: "/photos/dibujito_encobijado.jpg", photoFocus: { x: 75, y: 100 }, front: "/photos/21_8_21.jpg", frontFocus: { x: 50, y: 40, zoom: 1 }, phrase: "Lo mejor de mis años eres tú." },
 ];
 
 export const reasons = {

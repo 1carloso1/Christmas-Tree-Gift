@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /** Reemplaza {nombre}, {n}... en los textos de content.ts */
 export function fill(text: string, vars: Record<string, string | number>) {
@@ -70,11 +70,13 @@ export function Photo({
   alt,
   className = "",
   priority = false,
+  style,
 }: {
   src: string;
   alt: string;
   className?: string;
   priority?: boolean;
+  style?: CSSProperties;
 }) {
   return (
     <Image
@@ -86,6 +88,7 @@ export function Photo({
       sizes="(max-width: 768px) 100vw, 800px"
       unoptimized={src.endsWith(".svg")}
       className={`h-full w-full object-cover ${className}`}
+      style={style}
     />
   );
 }
