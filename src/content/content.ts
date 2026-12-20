@@ -18,6 +18,7 @@ export type Gift = {
   date: string;
   text: string;
   photo: string;
+  morePhotos?: (string | { photo: string; date?: string })[];
   /** color de la caja: "red" | "gold" | "green" | "blue" */
   color: "red" | "gold" | "green" | "blue";
 };
@@ -90,45 +91,73 @@ export const gifts: { title: string; subtitle: string; items: Gift[] } = {
   subtitle: "Toca cada caja para abrirla.",
   items: [
     {
-      title: "Cuando nos conocimos",
-      date: "Fecha del recuerdo",
-      text: "Escribe aquí una anécdota corta de ese día. Dos o tres líneas bastan.",
-      photo: "/photos/foto-1.svg",
+      title: "Epocas Halloweenescas",
+      date: "29 de noviembre del 2021",
+      text: "Yo se que no tengo las virtudes de la paciencia y la organización para hacernos los mejores disfraces. Pero creeme que me divierto mucho intentandolo contigo.",
+      photo: "/photos/29_10_21.jpg",
+      morePhotos: [
+        { photo: "/photos/15_10_22.jpeg", date: "15 de octubre del 2022" },
+        { photo: "/photos/20231028_221304.jpg", date: "28 de noviembre del 2023" },
+        { photo: "/photos/20231101_213329.jpg", date: "1 de noviembre del 2023" },
+        { photo: "/photos/3_11_25.jpeg", date: "3 de noviembre del 2025" },
+        { photo: "/photos/3_11_25_1.jpeg", date: "3 de noviembre del 2025" },
+        { photo: "/photos/2_11_2026.jpeg", date: "2 de noviembre del 2026" },
+        { photo: "/photos/2_11_2026_1.jpeg", date: "2 de noviembre del 2026" },
+      ],
       color: "red",
     },
     {
-      title: "Nuestra primera salida",
-      date: "Fecha del recuerdo",
-      text: "Cuenta qué hicieron, qué sentiste, algo que solo ustedes dos saben.",
-      photo: "/photos/foto-2.svg",
+      title: "El primer beso apasionado captado en cámara",
+      date: "24 de febrero del 2021",
+      text: "Besos apasionados, muchos. Pero este fue el primero que quedó registrado para la posteridad. Qué bonito es quererte.",
+      photo: "/photos/24_02_21.jpg",
       color: "gold",
     },
     {
-      title: "El día que nos reímos por todo",
-      date: "Fecha del recuerdo",
-      text: "Un recuerdo divertido. Mejor si es una de esas cosas que nadie más entendería.",
-      photo: "/photos/foto-3.svg",
+      title: "Que vivan los novios",
+      date: "23 de octubre del 2022",
+      text: "Lo que mas le pido a la vida es tener la fuerza para cargarte en mis brazos y decirte que te amo todos los días de mi vida.",
+      photo: "/photos/23_10_22.jpeg",
+      morePhotos: [
+        { photo: "/photos/23_10_22_1.jpeg", date: "23 de octubre del 2022" },
+        { photo: "/photos/20231023_214244.jpg", date: "23 de octubre del 2023" },
+        { photo: "/photos/20231023_204839.jpg", date: "23 de octubre del 2023" },
+        { photo: "/photos/IMG_5695.jpg", date: "23 de octubre del 2024" },
+        { photo: "/photos/IMG_5415.jpg", date: "23 de octubre del 2024" },
+        { photo: "/photos/2_11_2026.jpeg", date: "23 de octubre del 2025" },
+        { photo: "/photos/2_11_2026_1.jpeg", date: "23 de octubre del 2025" },
+        { photo: "/photos/23_10_26.jpeg", date: "23 de octubre del 2026" },
+        { photo: "/photos/23_10_26_1.jpeg", date: "23 de octubre del 2026" },
+      ],
       color: "green",
     },
     {
-      title: "Ese viaje",
-      date: "Fecha del recuerdo",
-      text: "Un momento de un viaje o una salida especial.",
-      photo: "/photos/foto-4.svg",
+      title: "Recuerdos de Zoé",
+      date: "1 de octubre del 2025",
+      text: "Nuestro primer viaje juntos y que mejor que ir a ver a una de nuestras bandas favoritas. Cumpliendo sueños contigo desde tiempos inmemoriables.",
+      photo: "/photos/1_10_25_2.jpeg",
+      morePhotos: [
+        { photo: "/photos/1_10_25_1.jpeg", date: "14 de abril del 2025" },
+        { photo: "/photos/1_10_25.jpeg", date: "17 de abril del 2026" }
+      ],
       color: "blue",
     },
     {
-      title: "Un día cualquiera que fue perfecto",
-      date: "Fecha del recuerdo",
-      text: "A veces lo mejor son los días sin nada planeado.",
-      photo: "/photos/foto-5.svg",
+      title: "Ya llegaron las pipshaaas",
+      date: "8 de enero del 2025",
+      text: "A tu lado yo puedo ser lo que yo quiera, desde el mejor pizzero hasta el hombre que mas te ama en el universo.",
+      photo: "/photos/IMG_9612.jpg",
       color: "red",
     },
     {
-      title: "Mi foto favorita de nosotros",
-      date: "Fecha del recuerdo",
-      text: "Dile por qué es tu favorita.",
-      photo: "/photos/foto-6.svg",
+      title: "Basta de lagrimas",
+      date: "6 de abril del 2024",
+      text: "Ahi te van unas fotitos random para que te rias un rato. Gracias por hacerme reir y por estar conmigo en los momentos dificiles.",
+      photo: "/photos/20240406_132418.jpg",
+      morePhotos: [
+        { photo: "/photos/14_04_25.jpeg", date: "14 de abril del 2025" },
+        { photo: "/photos/IMG_3959.jpg", date: "17 de abril del 2026" }
+      ],
       color: "gold",
     },
   ],
@@ -139,10 +168,10 @@ export const timeline: { title: string; subtitle: string; items: TimelineItem[] 
   subtitle: "Un recorrido por los momentos que me gustan más.",
   items: [
     {
-      date: "Mes Año",
-      title: "El principio",
-      text: "Cómo empezó todo. Una o dos frases.",
-      photo: "/photos/foto-7.svg",
+      date: "22 de enero del 2021",
+      title: "Nuestras primeras fotos",
+      text: "Tiempos raros los de la cuarentena, pero nos las arreglamos para celebrar un mes mas, reírnos, amarnos y comer pizza.",
+      photo: "/photos/22_01_21.jpg",
     },
     {
       date: "Mes Año",
@@ -151,10 +180,10 @@ export const timeline: { title: string; subtitle: string; items: TimelineItem[] 
       photo: "/photos/foto-8.svg",
     },
     {
-      date: "Mes Año",
-      title: "Un día que no olvido",
-      text: "Otro recuerdo con fecha.",
-      photo: "/photos/foto-3.svg",
+      date: "19 de diciembre del 2024",
+      title: "Cuando nos graduamos",
+      text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
+      photo: "/photos/IMG_0343.jpg",
     },
     {
       date: "Mes Año",
@@ -253,7 +282,7 @@ export const christmases = {
 
 /** Fotos de fondo con frase que se mueven al hacer scroll (efecto parallax) */
 export const parallaxBands = [
-  { photo: "/photos/foto-4.svg", phrase: "Contigo, hasta lo simple se siente especial." },
+  { photo: "/photos/IMG_1893.jpg", photoFocus: { x: 50, y: 64 }, phrase: "Perdámonos en el atardecer, donde las palabras sobran y el amor habla." },
   { photo: "/photos/dibujito_encobijado.jpg", photoFocus: { x: 75, y: 100 }, front: "/photos/21_8_21.jpg", frontFocus: { x: 50, y: 40, zoom: 1 }, phrase: "Lo mejor de mis años eres tú." },
 ];
 
@@ -297,12 +326,12 @@ export const places: { title: string; subtitle: string; items: Place[] } = {
       photo: "/photos/foto-2.svg",
     },
     {
-      name: "Lugar de ejemplo 3",
+      name: "Cuando nos graduamos",
       lat: 22.75,
       lng: -102.52,
-      date: "Fecha",
-      text: "Cuenta algo de ese día.",
-      photo: "/photos/foto-3.svg",
+      date: "19 de diciembre del 2024",
+      text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
+      photo: "/photos/IMG_0343.jpg",
     },
     {
       name: "Lugar de ejemplo 4",

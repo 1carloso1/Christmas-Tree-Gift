@@ -32,6 +32,8 @@ function focusStyle({ x, y, zoom = 1 }: FrontFocus) {
  * - Solo `photo` + `phrase`: la foto llena toda la franja, con la frase encima.
  * - Con `front`: el fondo se desenfoca y se oscurece un poco, y `front` aparece
  *   nítida recortada en forma de corazón, con la frase debajo.
+ * - Sin `front` pero con `photoFocus`: franja panorámica pensada para fotos
+ *   verticales (ver más abajo).
  * - `frontFocus` (opcional): qué zona de `front` mostrar en el corazón, útil si
  *   las personas salen pequeñas o hacia una esquina.
  */
@@ -55,6 +57,7 @@ export function ParallaxBand({
     offset: ["start end", "end start"],
   });
   const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
+  const yPan = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
   const yFront = useTransform(scrollYProgress, [0, 1], ["6%", "-6%"]);
 
   // Con `photoFocus` el fondo no se mueve ni se desenfoca: así la zona elegida
@@ -82,6 +85,25 @@ export function ParallaxBand({
       {phrase}
     </motion.p>
   );
+
+  // Sin foto frontal y con `photoFocus`: franja panorámica para fotos verticales.
+  // Más alta en escritorio, sin tinte de color, encuadrada en (x, y) y con la
+  // frase abajo a la izquierda (en móvil, arriba, para no tapar a nadie).
+  if (!front && photoFocus) {
+    return (
+      <div
+        ref={ref}
+        className="theme-night relative z-10 flex h-[60svh] min-h-[320px] items-start justify-center overflow-hidden pt-[16%] sm:h-[85vh] sm:items-end sm:justify-start sm:pb-16 sm:pl-[7vw] sm:pt-0"
+      >
+        <motion.div className="absolute inset-x-0 -top-[10%] h-[120%]" style={{ y: yPan }}>
+          <Photo src={photo} alt="" style={{ objectPosition: `${photoFocus.x}% ${photoFocus.y}%` }} />
+        </motion.div>
+        <div aria-hidden className="absolute inset-0 bg-black/25" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/55" />
+        {quote("text-4xl sm:max-w-xl sm:!text-left sm:text-5xl")}
+      </div>
+    );
+  }
 
   // Sin foto frontal: la franja de siempre.
   if (!front) {
