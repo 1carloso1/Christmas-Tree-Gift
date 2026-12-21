@@ -28,6 +28,7 @@ export type TimelineItem = {
   title: string;
   text: string;
   photo: string;
+  morePhotos?: (string | { photo: string; date?: string })[];
 };
 
 export type Place = {
@@ -96,9 +97,13 @@ export const gifts: { title: string; subtitle: string; items: Gift[] } = {
       text: "Yo se que no tengo las virtudes de la paciencia y la organización para hacernos los mejores disfraces. Pero creeme que me divierto mucho intentandolo contigo.",
       photo: "/photos/29_10_21.jpg",
       morePhotos: [
-        { photo: "/photos/15_10_22.jpeg", date: "15 de octubre del 2022" },
+        { photo: "/photos/IMG_20211101_204453.jpg", date: "1 de noviembre del 2021" },
+        { photo: "/photos/15_10_22.jpeg", date: "14 de Octubre del 2022" },
+        { photo: "/photos/20221015_004639.jpg", date: "14 de Octubre del 2022" },
         { photo: "/photos/20231028_221304.jpg", date: "28 de noviembre del 2023" },
         { photo: "/photos/20231101_213329.jpg", date: "1 de noviembre del 2023" },
+        { photo: "/photos/IMG_6530.jpg", date: "2 de noviembre del 2024" },
+        { photo: "/photos/IMG_6528.jpg", date: "2 de noviembre del 2024" },
         { photo: "/photos/3_11_25.jpeg", date: "3 de noviembre del 2025" },
         { photo: "/photos/3_11_25_1.jpeg", date: "3 de noviembre del 2025" },
         { photo: "/photos/2_11_2026.jpeg", date: "2 de noviembre del 2026" },
@@ -124,21 +129,26 @@ export const gifts: { title: string; subtitle: string; items: Gift[] } = {
         { photo: "/photos/20231023_204839.jpg", date: "23 de octubre del 2023" },
         { photo: "/photos/IMG_5695.jpg", date: "23 de octubre del 2024" },
         { photo: "/photos/IMG_5415.jpg", date: "23 de octubre del 2024" },
-        { photo: "/photos/2_11_2026.jpeg", date: "23 de octubre del 2025" },
-        { photo: "/photos/2_11_2026_1.jpeg", date: "23 de octubre del 2025" },
-        { photo: "/photos/23_10_26.jpeg", date: "23 de octubre del 2026" },
-        { photo: "/photos/23_10_26_1.jpeg", date: "23 de octubre del 2026" },
+        { photo: "/photos/IMG_5074.jpg", date: "23 de octubre del 2025" },
+        { photo: "/photos/IMG_5073.jpg", date: "23 de octubre del 2025" },
+        { photo: "/photos/20261016_155355.jpg", date: "23 de octubre del 2026" },
+        { photo: "/photos/20261017_122339(0).jpg", date: "23 de octubre del 2026" },
       ],
       color: "green",
     },
     {
-      title: "Recuerdos de Zoé",
-      date: "1 de octubre del 2025",
-      text: "Nuestro primer viaje juntos y que mejor que ir a ver a una de nuestras bandas favoritas. Cumpliendo sueños contigo desde tiempos inmemoriables.",
-      photo: "/photos/1_10_25_2.jpeg",
+      title: "Otraa, otraaaa",
+      date: "22 de septiembre del 2024",
+      text: "Julión Alvarez, Caifanes, mas Caifanes, Zoé.... Proxima parada PAL NORTE.",
+      photo: "/photos/IMG_3577.jpg",
       morePhotos: [
-        { photo: "/photos/1_10_25_1.jpeg", date: "14 de abril del 2025" },
-        { photo: "/photos/1_10_25.jpeg", date: "17 de abril del 2026" }
+        { photo: "/photos/IMG_3589.jpg", date: "22 de septiembre del 2024" },
+        { photo: "/photos/IMG_5921.jpg", date: "26 de octubre del 2024" },
+        { photo: "/photos/IMG_5939.jpg", date: "26 de octubre del 2024" },
+        { photo: "/photos/17_09_25.jpeg", date: "17 de septiembre del 2025" },
+        { photo: "/photos/1_10_25_2.jpeg", date: "1 de octubre del 2025" },
+        { photo: "/photos/1_10_25_1.jpeg", date: "1 de octubre del 2025" },
+        { photo: "/photos/1_10_25.jpeg", date: "1 de octubre del 2025" },
       ],
       color: "blue",
     },
@@ -156,6 +166,7 @@ export const gifts: { title: string; subtitle: string; items: Gift[] } = {
       photo: "/photos/20240406_132418.jpg",
       morePhotos: [
         { photo: "/photos/14_04_25.jpeg", date: "14 de abril del 2025" },
+        { photo: "/photos/IMG_3417.jpg", date: "1 de octubre del 2025" },
         { photo: "/photos/IMG_3959.jpg", date: "17 de abril del 2026" }
       ],
       color: "gold",
@@ -174,22 +185,79 @@ export const timeline: { title: string; subtitle: string; items: TimelineItem[] 
       photo: "/photos/22_01_21.jpg",
     },
     {
-      date: "Mes Año",
-      title: "Cuando todo se volvió especial",
-      text: "El momento en que supiste que esto era importante.",
-      photo: "/photos/foto-8.svg",
+      date: "18 de julio del 2024",
+      title: "Cuando nos volvimos ingenieros",
+      text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
+      photo: "/photos/IMG_0343.jpg",
+      morePhotos: [
+        { photo: "/photos/IMG_0348.jpg", date: "18 de julio del 2024" },
+        { photo: "/photos/20240718_164038.jpg", date: "18 de julio del 2024" },
+        { photo: "/photos/Facetune_25-11-2024-22-22-43.jpg", date: "18 de julio del 2024" },
+        { photo: "/photos/170A9788.jpg", date: "21 de agosto del 2024" },
+        { photo: "/photos/170A9794.jpg", date: "21 de agosto del 2024" },
+        { photo: "/photos/170A0326.jpg", date: "21 de agosto del 2024" },
+        { photo: "/photos/31_01_25.jpg", date: "31 de enero del 2025" },
+        { photo: "/photos/IMG_0651.jpg", date: "5 de febrero del 2025" },
+      ]
     },
     {
       date: "19 de diciembre del 2024",
-      title: "Cuando nos graduamos",
+      title: "Cuando nso emepzabamos a conocer",
+      text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
+      photo: "/photos/IMG_0343.jpg",
+    },
+    {
+      date: "14 de febrero del 2023",
+      title: "La primera vez que me regalaste flores",
+      text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
+      photo: "/photos/20230214_182509.jpg",
+    },
+    {
+      date: "19 de agosto del 2022",
+      title: "Mi primera vez en Valparaíso",
+      text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
+      photo: "/photos/IMG_20220819_205348.jpg",
+      morePhotos: [
+        { photo: "/photos/IMG_20220820_180738_1.jpg", date: "20 de agosto del 2022" },
+        { photo: "/photos/IMG_20220821_213538.jpg", date: "20 de agosto del 2022" },
+      ]
+    },
+    {
+      date: "6 de mayo del 2023",
+      title: "Cuando conociste a mi familia",
+      text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
+      photo: "/photos/20230506_205644 (1).jpg",
+      morePhotos: [
+        { photo: "/photos/20230506_205844.jpg", date: "6 de mayo del 2023" },
+        { photo: "/photos/20230506_205843.jpg", date: "6 de mayo del 2023" },
+      ]
+    },
+    {
+      date: "1 de octubre del 2025",
+      title: "Nueestra primera vez fuera del estado",
+      text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
+      photo: "/photos/IMG_3283.jpg",
+      morePhotos: [
+        { photo: "/photos/IMG_2926.jpg", date: "1 de octubre del 2025" },
+        { photo: "/photos/IMG_3250.jpg", date: "1 de octubre del 2025" },
+        { photo: "/photos/IMG_3262.jpg", date: "1 de octubre del 2025" },
+      ]
+    },
+    {
+      date: "19 de diciembre del 2024",
+      title: "Nuestro primer viaje en avión",
       text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
       photo: "/photos/IMG_0343.jpg",
     },
     {
       date: "Mes Año",
-      title: "Lo que hemos construido",
+      title: "Nuestra primera vez en la playita",
       text: "Algo que lograron juntos.",
       photo: "/photos/foto-5.svg",
+      morePhotos: [
+        { photo: "/photos/segunda.jpg", date: "Otro mes Año" },
+        "/photos/tercera.jpg",
+      ],
     },
     {
       date: "Diciembre 2026",
@@ -345,10 +413,10 @@ export const places: { title: string; subtitle: string; items: Place[] } = {
 };
 
 export const music = {
-  title: "Esta canción es para ti",
+  title: "Cuando escucho esta canción, es inevitable que no pueda pensar en ti.",
   subtitle: "Dale play y léeme mientras suena.",
   // Spotify > canción > Compartir > Copiar enlace de la canción
-  spotifyUrl: "https://open.spotify.com/track/REEMPLAZA_ESTE_ID",
+  spotifyUrl: "https://open.spotify.com/track/0pNeVovbiZHkulpGeOx1Gj?si=4cc64e1b9aaa4fb4",
   why: [
     "Aquí cuentas por qué elegiste esta canción.",
     "Qué te recuerda de ustedes, qué sientes cuando suena. Con tus palabras, no con la letra.",

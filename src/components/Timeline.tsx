@@ -1,7 +1,36 @@
 "use client";
 
-import { Photo, Reveal, Section } from "./ui";
+import { useState } from "react";
+import { motion } from "motion/react";
+import { Reveal, Section } from "./ui";
+import { PhotoGallery, photosOf, type MorePhotos } from "./PhotoGallery";
 import { timeline } from "@/content/content";
+
+type Item = (typeof timeline.items)[number] & { morePhotos?: MorePhotos };
+
+function TimelineCard({ item }: { item: Item }) {
+  const [idx, setIdx] = useState(0);
+  const photos = photosOf(item);
+  const date = (photos[idx] ?? photos[0]).date;
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-accent/20 bg-surface backdrop-blur-sm">
+      <PhotoGallery item={item} title={item.title} onIndex={setIdx} />
+      <div className="p-5">
+        <motion.p
+          key={date}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-xs uppercase tracking-widest text-accent/80"
+        >
+          {date}
+        </motion.p>
+        <h3 className="font-display mt-1 text-2xl text-ink">{item.title}</h3>
+        <p className="mt-2 text-ink/75">{item.text}</p>
+      </div>
+    </div>
+  );
+}
 
 export function Timeline() {
   return (
@@ -22,21 +51,8 @@ export function Timeline() {
                   aria-hidden
                   className="absolute top-3 left-[10px] h-3.5 w-3.5 rounded-full border-2 border-accent bg-paper sm:left-1/2 sm:-translate-x-1/2"
                 />
-                <Reveal
-                  className={`sm:w-[46%] ${right ? "sm:ml-auto" : "sm:mr-auto"}`}
-                >
-                  <div className="overflow-hidden rounded-2xl border border-accent/20 bg-surface backdrop-blur-sm">
-                    <div className="aspect-[4/3] overflow-hidden">
-                      <Photo src={item.photo} alt={item.title} />
-                    </div>
-                    <div className="p-5">
-                      <p className="text-xs uppercase tracking-widest text-accent/80">
-                        {item.date}
-                      </p>
-                      <h3 className="font-display mt-1 text-2xl text-ink">{item.title}</h3>
-                      <p className="mt-2 text-ink/75">{item.text}</p>
-                    </div>
-                  </div>
+                <Reveal className={`sm:w-[46%] ${right ? "sm:ml-auto" : "sm:mr-auto"}`}>
+                  <TimelineCard item={item} />
                 </Reveal>
               </li>
             );
