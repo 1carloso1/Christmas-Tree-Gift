@@ -167,7 +167,25 @@ export const gifts: { title: string; subtitle: string; items: Gift[] } = {
       morePhotos: [
         { photo: "/photos/14_04_25.jpeg", date: "14 de abril del 2025" },
         { photo: "/photos/IMG_3417.jpg", date: "1 de octubre del 2025" },
-        { photo: "/photos/IMG_3959.jpg", date: "17 de abril del 2026" }
+        { photo: "/photos/IMG_3959.jpg", date: "17 de abril del 2026" },
+        { photo: "/photos/IMG_3995.jpg", date: "17 de abril del 2026" }
+      ],
+      color: "gold",
+    },
+    {
+      title: "Todo es magia contigo",
+      date: "22 de abril del 2026",
+      text: "Cualquier momento, haciendo cualquier cosa, es alquimia para mi corazón. Gracias por ser mi magia.",
+      photo: "/photos/IMG_5355.jpg",
+      color: "gold",
+    },
+        {
+      title: "Un cafecito",
+      date: "14 de febrero del 2025",
+      text: "Riquito Riquito",
+      photo: "/photos/IMG_1431.jpg",
+      morePhotos: [
+        { photo: "/photos/IMG_1493.jpgg", date: "14 de febrero del 2025" },
       ],
       color: "gold",
     },
@@ -183,6 +201,14 @@ export const timeline: { title: string; subtitle: string; items: TimelineItem[] 
       title: "Nuestras primeras fotos",
       text: "Tiempos raros los de la cuarentena, pero nos las arreglamos para celebrar un mes mas, reírnos, amarnos y comer pizza.",
       photo: "/photos/22_01_21.jpg",
+      morePhotos: [
+        { photo: "/photos/24_02_23_1.jpg", date: "24 de febrero del 2021" },
+        { photo: "/photos/IMG-20210305-WA0023.jpg", date: "5 de marzo del 2021" },
+        { photo: "/photos/IMG-20210323-WA0002.jpg", date: "22 de marzo del 2021" },
+        { photo: "/photos/IMG-20210325-WA0049.jpg", date: "25 de marzo del 2021" },
+        { photo: "/photos/IMG-20210619-WA0022.jpg", date: "19 de junio del 2021" },
+        { photo: "/photos/IMG-20210629-WA0022.jpg", date: "29 de junio del 2021" },
+      ]
     },
     {
       date: "18 de julio del 2024",
@@ -199,12 +225,6 @@ export const timeline: { title: string; subtitle: string; items: TimelineItem[] 
         { photo: "/photos/31_01_25.jpg", date: "31 de enero del 2025" },
         { photo: "/photos/IMG_0651.jpg", date: "5 de febrero del 2025" },
       ]
-    },
-    {
-      date: "19 de diciembre del 2024",
-      title: "Cuando nso emepzabamos a conocer",
-      text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
-      photo: "/photos/IMG_0343.jpg",
     },
     {
       date: "14 de febrero del 2023",
@@ -244,20 +264,29 @@ export const timeline: { title: string; subtitle: string; items: TimelineItem[] 
       ]
     },
     {
-      date: "19 de diciembre del 2024",
+      date: "17 de abril del 2026",
       title: "Nuestro primer viaje en avión",
       text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
-      photo: "/photos/IMG_0343.jpg",
+      photo: "/photos/17_04_26.jpeg",
+      morePhotos: [
+        { photo: "/photos/17_04_26_1.jpeg", date: "1 de abril del 2026" },
+        { photo: "/photos/17_04_26_2.jpeg", date: "1 de abril del 2026" },
+        { photo: "/photos/IMG_5414.jpg", date: "23 de abril del 2026" },
+        { photo: "/photos/IMG_5431.jpg", date: "23 de abril del 2026" },
+      ]
     },
     {
-      date: "Mes Año",
+      date: "20 de octubre del 2026",
       title: "Nuestra primera vez en la playita",
       text: "Algo que lograron juntos.",
-      photo: "/photos/foto-5.svg",
+      photo: "/photos/20261020_131814.jpg",
       morePhotos: [
-        { photo: "/photos/segunda.jpg", date: "Otro mes Año" },
-        "/photos/tercera.jpg",
-      ],
+        { photo: "/photos/20261020_145323.jpg", date: "20 de octubre del 2026" },
+        { photo: "/photos/20261020_192331.jpg", date: "20 de octubre del 2026" },
+        { photo: "/photos/20261020_192235.jpg", date: "20 de octubre del 2026" },
+        { photo: "/photos/20261020_130734(0).jpg", date: "20 de octubre del 2026" },
+        { photo: "/photos/20261020_190902.jpg", date: "20 de octubre del 2026" },
+      ]
     },
     {
       date: "Diciembre 2026",
@@ -371,6 +400,18 @@ export const reasons = {
   ],
 };
 
+/** Homenaje: carrusel 3D con tus fotos favoritas de ella. Cada una con un título corto y una frase. */
+export const tribute = {
+  title: "Lo que más me gusta de ti",
+  subtitle: "Mis fotos favoritas tuyas, cada una con su porqué.",
+  items: [
+    { photo: "/photos/ella-1.jpg", label: "Tu sonrisa", text: "La que me desarma cada vez que la veo." },
+    { photo: "/photos/ella-2.jpg", label: "Tu mirada", text: "Donde me quedaría a vivir." },
+    { photo: "/photos/ella-3.jpg", label: "Tus manos", text: "Las que me sostienen sin pedir nada a cambio." },
+    // ...agrega o quita las que quieras
+  ],
+};
+
 export const places: { title: string; subtitle: string; items: Place[] } = {
   title: "Los lugares donde hemos estado",
   subtitle: "Toca un corazón del mapa para ver ese día.",
@@ -378,7 +419,7 @@ export const places: { title: string; subtitle: string; items: Place[] } = {
   // clic derecho sobre él y copia las coordenadas (lat, lng).
   items: [
     {
-      name: "Lugar de ejemplo 1",
+      name: "Tijuana, B.C.",
       lat: 22.7709,
       lng: -102.5832,
       date: "Fecha",
@@ -386,7 +427,7 @@ export const places: { title: string; subtitle: string; items: Place[] } = {
       photo: "/photos/foto-1.svg",
     },
     {
-      name: "Lugar de ejemplo 2",
+      name: "Oaxaca, Oax.",
       lat: 22.7869,
       lng: -102.561,
       date: "Fecha",
@@ -394,7 +435,7 @@ export const places: { title: string; subtitle: string; items: Place[] } = {
       photo: "/photos/foto-2.svg",
     },
     {
-      name: "Cuando nos graduamos",
+      name: "Huatulco, Oax.",
       lat: 22.75,
       lng: -102.52,
       date: "19 de diciembre del 2024",
@@ -402,7 +443,39 @@ export const places: { title: string; subtitle: string; items: Place[] } = {
       photo: "/photos/IMG_0343.jpg",
     },
     {
-      name: "Lugar de ejemplo 4",
+      name: "Mitla, Oax.",
+      lat: 22.75,
+      lng: -102.52,
+      date: "19 de diciembre del 2024",
+      text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
+      photo: "/photos/IMG_0343.jpg",
+    },
+    {
+      name: "El tule, Oax.",
+      lat: 22.75,
+      lng: -102.52,
+      date: "19 de diciembre del 2024",
+      text: "Cumplir metas se vuelve más especial cuando lo hacemos juntos. Que se besen los ingenieros.",
+      photo: "/photos/IMG_0343.jpg",
+    },
+    {
+      name: "Valparaíso, Zac.",
+      lat: 22.65,
+      lng: -103.0003,
+      date: "Fecha",
+      text: "Cuenta algo de ese día.",
+      photo: "/photos/foto-4.svg",
+    },
+    {
+      name: "CDMX",
+      lat: 22.65,
+      lng: -103.0003,
+      date: "Fecha",
+      text: "Cuenta algo de ese día.",
+      photo: "/photos/foto-4.svg",
+    },
+    {
+      name: "Queretaro, Qro.",
       lat: 22.65,
       lng: -103.0003,
       date: "Fecha",

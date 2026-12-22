@@ -11,6 +11,7 @@ import { Timeline } from "./Timeline";
 import { Christmases } from "./Christmases";
 import { ParallaxBand } from "./ParallaxBand";
 import { Reasons } from "./Reasons";
+import { Tribute } from "./Tribute";
 import { MapSection } from "./MapSection";
 import { Music } from "./Music";
 import { Letter } from "./Letter";
@@ -152,6 +153,7 @@ export function Experience() {
             <Christmases />
             <Reasons />
             <ParallaxBand {...parallaxBands[1]} />
+            <Tribute />
             <MapSection />
             <Music />
             <Letter />
