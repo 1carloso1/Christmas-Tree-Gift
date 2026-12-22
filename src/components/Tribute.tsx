@@ -42,7 +42,7 @@ export function Tribute() {
           if (e.key === "ArrowRight") go(idx + 1);
           if (e.key === "ArrowLeft") go(idx - 1);
         }}
-        className="relative outline-none"
+        className="relative -mx-4 overflow-x-clip px-4 outline-none sm:-mx-5 sm:px-5"
       >
         <motion.div
           onPanEnd={(_, info) => {

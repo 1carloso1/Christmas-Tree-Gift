@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "motion/react";
-import { Photo, Reveal, Section } from "./ui";
+import { Reveal, Section } from "./ui";
+import { PhotoGallery, photosOf, type MorePhotos } from "./PhotoGallery";
 import { places, ui } from "@/content/content";
 
 // Leaflet usa `window`, así que solo se carga en el navegador.
@@ -18,6 +19,7 @@ const MapView = dynamic(() => import("./MapView"), {
 
 export function MapSection() {
   const [active, setActive] = useState<number | null>(null);
+  const [photoIdx, setPhotoIdx] = useState(0);
 
   useEffect(() => {
     if (active === null) return;
@@ -26,13 +28,21 @@ export function MapSection() {
     return () => window.removeEventListener("keydown", onKey);
   }, [active]);
 
-  const current = active !== null ? places.items[active] : null;
+  // `morePhotos` es opcional: se declara aquí para que compile aunque content.ts aún no tenga el tipo.
+  const current: ((typeof places.items)[number] & { morePhotos?: MorePhotos }) | null =
+    active !== null ? places.items[active] : null;
+  const currentDate = current ? (photosOf(current)[photoIdx] ?? photosOf(current)[0]).date : "";
+
+  const open = (i: number) => {
+    setPhotoIdx(0);
+    setActive(i);
+  };
 
   return (
     <Section id="mapa" title={places.title} subtitle={places.subtitle} wide>
       <Reveal>
         <div className="relative z-0 overflow-hidden rounded-3xl border border-accent/30 shadow-[0_10px_40px_rgb(var(--c-accent)/0.15)]">
-          <MapView places={places.items} onSelect={setActive} />
+          <MapView places={places.items} onSelect={open} />
         </div>
         <p className="mt-3 text-center text-sm text-ink/60 [@media(pointer:fine)]:hidden">
           {ui.mapHint}
@@ -59,12 +69,17 @@ export function MapSection() {
               transition={{ type: "spring", stiffness: 220, damping: 24 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl">
-                <Photo src={current.photo} alt={current.name} />
+              <div className="overflow-hidden rounded-2xl">
+                <PhotoGallery item={current} title={current.name} onIndex={setPhotoIdx} />
               </div>
-              <p className="mt-4 text-xs uppercase tracking-widest text-accent/80">
-                {current.date}
-              </p>
+              <motion.p
+                key={currentDate}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-4 text-xs uppercase tracking-widest text-accent/80"
+              >
+                {currentDate}
+              </motion.p>
               <h3 className="font-display mt-1 text-2xl text-ink">{current.name}</h3>
               <p className="mt-2 text-ink/80">{current.text}</p>
               <button

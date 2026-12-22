@@ -38,7 +38,7 @@ export function Gifts() {
   return (
     <Section id="regalos" title={gifts.title} subtitle={gifts.subtitle}>
       <Reveal>
-        <div className="relative">
+        <div className="relative overflow-x-clip">
           {/* piso nevado */}
           <div aria-hidden className="pointer-events-none absolute inset-x-[-6%] -bottom-4 h-24 rounded-[50%] bg-[radial-gradient(ellipse_at_50%_0%,rgb(var(--c-card-tint)/0.9),transparent_70%)]" />
           <div className="relative grid grid-cols-2 gap-x-2 gap-y-7 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10">
